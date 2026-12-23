@@ -199,6 +199,20 @@ func TestRender_ImageGrid(t *testing.T) {
 	require.Equal(t, 2, strings.Count(html, `class="region-cell"`))
 }
 
+func TestRender_Language(t *testing.T) {
+	pres := &ir.Presentation{
+		Meta:   ir.Frontmatter{Title: "T", Theme: "default", Language: "en"},
+		Slides: []ir.Slide{{Index: 1, Meta: ir.SlideMeta{Layout: "default"}, BodyHTML: "<p>x</p>"}},
+	}
+	html, err := Render(pres)
+	require.NoError(t, err)
+	require.Contains(t, html, `<html lang="en">`)
+
+	require.Equal(t, "en", pickLanguage("en", "zh-TW"))
+	require.Equal(t, "zh-CN", pickLanguage("", "zh-CN"))
+	require.Equal(t, "zh-TW", pickLanguage("", ""))
+}
+
 func TestRender_EmitsLLMBakes(t *testing.T) {
 	pres := &ir.Presentation{
 		Meta: ir.Frontmatter{Theme: "dark"},

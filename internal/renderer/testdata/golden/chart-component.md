@@ -1,5 +1,6 @@
 ---
 title: Chart Test
+language: zh-TW
 theme: default
 ---
 

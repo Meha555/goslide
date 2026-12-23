@@ -1,5 +1,6 @@
 ---
 title: Image Grid Demo
+language: zh-TW
 theme: dark
 ---
 

@@ -486,3 +486,74 @@ body[data-accent="pink"]   { --slide-accent: var(--accent-pink); }
   background: var(--slide-accent);
   color: white;
 }
+
+/* Syntax highlighting */
+.reveal .chroma .line { display: flex; }
+.reveal .chroma .k,
+.reveal .chroma .kc,
+.reveal .chroma .kd,
+.reveal .chroma .kn,
+.reveal .chroma .kp,
+.reveal .chroma .kr {
+  color: var(--hl-keyword);
+  font-weight: 600;
+}
+.reveal .chroma .kt,
+.reveal .chroma .nc,
+.reveal .chroma .nn { color: var(--hl-type); }
+.reveal .chroma .nf,
+.reveal .chroma .nl { color: var(--hl-function); }
+.reveal .chroma .nb,
+.reveal .chroma .bp,
+.reveal .chroma .na,
+.reveal .chroma .no,
+.reveal .chroma .nd,
+.reveal .chroma .ni,
+.reveal .chroma .ne { color: var(--hl-name); }
+.reveal .chroma .nt { color: var(--hl-tag); }
+.reveal .chroma .nv,
+.reveal .chroma .vc,
+.reveal .chroma .vg,
+.reveal .chroma .vi { color: var(--hl-variable); }
+.reveal .chroma .s,
+.reveal .chroma .sa,
+.reveal .chroma .sb,
+.reveal .chroma .sc,
+.reveal .chroma .dl,
+.reveal .chroma .sd,
+.reveal .chroma .s2,
+.reveal .chroma .se,
+.reveal .chroma .sh,
+.reveal .chroma .si,
+.reveal .chroma .sx,
+.reveal .chroma .sr,
+.reveal .chroma .s1,
+.reveal .chroma .ss { color: var(--hl-string); }
+.reveal .chroma .m,
+.reveal .chroma .mb,
+.reveal .chroma .mf,
+.reveal .chroma .mh,
+.reveal .chroma .mi,
+.reveal .chroma .il,
+.reveal .chroma .mo { color: var(--hl-number); }
+.reveal .chroma .o,
+.reveal .chroma .ow { color: var(--hl-operator); }
+.reveal .chroma .c,
+.reveal .chroma .ch,
+.reveal .chroma .cm,
+.reveal .chroma .c1,
+.reveal .chroma .cs,
+.reveal .chroma .cp,
+.reveal .chroma .cpf {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+.reveal .chroma .gi { color: var(--hl-add); }
+.reveal .chroma .gd { color: var(--hl-del); }
+.reveal .chroma .err { color: var(--hl-error); }
+.reveal .chroma .gs { font-weight: 600; }
+.reveal .chroma .ge { font-style: italic; }
+.reveal .chroma .gl { text-decoration: underline; }
+.reveal .chroma .ln,
+.reveal .chroma .lnt { color: var(--slide-muted); }
+.reveal .chroma .hl { background: var(--slide-border); }

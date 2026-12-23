@@ -20,6 +20,24 @@ func TestExtractComponents_BasicChart(t *testing.T) {
 	require.NotContains(t, cleaned, "~~~chart:bar")
 }
 
+func TestExtractComponents_BacktickFence(t *testing.T) {
+	body := "# Title\n\n```chart:bar\ntitle: Yield\nlabels: [\"A\", \"B\"]\ndata: [96, 93]\n```\n\nMore text.\n"
+	cleaned, comps := extractComponents(body)
+	require.Len(t, comps, 1)
+	require.Equal(t, "chart:bar", comps[0].Type)
+	require.Equal(t, "Yield", comps[0].Params["title"])
+	require.Contains(t, cleaned, "<!--goslide:component:0-->")
+	require.NotContains(t, cleaned, "```chart:bar")
+}
+
+func TestExtractComponents_BacktickFenceRequiresMatchingClose(t *testing.T) {
+	body := "```mermaid\ngraph TD\n    A --> B\n~~~\n    B --> C\n```\n"
+	_, comps := extractComponents(body)
+	require.Len(t, comps, 1)
+	require.Contains(t, comps[0].Raw, "~~~")
+	require.Contains(t, comps[0].Raw, "B --> C")
+}
+
 func TestExtractComponents_Mermaid(t *testing.T) {
 	body := "~~~mermaid\ngraph TD\n    A --> B\n~~~\n"
 	cleaned, comps := extractComponents(body)

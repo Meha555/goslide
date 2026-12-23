@@ -1,5 +1,6 @@
 ---
 title: Three Column
+language: zh-TW
 theme: corporate
 accent: teal
 ---

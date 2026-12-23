@@ -1,5 +1,6 @@
 ---
 title: Quote Test
+language: zh-TW
 theme: minimal
 ---
 

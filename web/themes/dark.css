@@ -7,6 +7,19 @@
   --slide-border:  rgba(255, 255, 255, 0.1);
   --slide-muted:   #888888;
   --slide-card-bg: #252540;
+  --hl-keyword: #c678dd;
+  --hl-type: #e5c07b;
+  --hl-function: #61afef;
+  --hl-string: #98c379;
+  --hl-number: #d19a66;
+  --hl-comment: #7f848e;
+  --hl-operator: #56b6c2;
+  --hl-name: #61afef;
+  --hl-variable: #e06c75;
+  --hl-tag: #e06c75;
+  --hl-add: #98c379;
+  --hl-del: #e06c75;
+  --hl-error: #e06c75;
 }
 
 .reveal {

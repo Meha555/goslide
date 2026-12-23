@@ -5,6 +5,8 @@ import (
 	"html/template"
 	"io/fs"
 
+	"github.com/Xuanwo/go-locale"
+
 	"github.com/GMfatcat/goslide/internal/ir"
 	"github.com/GMfatcat/goslide/internal/theme"
 	"github.com/GMfatcat/goslide/web"
@@ -17,6 +19,7 @@ type templateData struct {
 	Transition        string
 	SlideNumber       string
 	SlideNumberFormat string
+	Language          string
 	Slides            []ir.Slide
 }
 
@@ -39,6 +42,7 @@ func Render(pres *ir.Presentation) (string, error) {
 		Transition:        resolveTransition(pres.Meta.Transition),
 		SlideNumber:       pres.Meta.SlideNumber,
 		SlideNumberFormat: resolveSlideNumberFormat(pres.Meta.SlideNumberFormat),
+		Language:          ResolveLanguage(pres.Meta.Language),
 		Slides:            pres.Slides,
 	}
 
@@ -73,4 +77,23 @@ func resolveTransition(t string) string {
 		return "slide"
 	}
 	return t
+}
+
+func ResolveLanguage(l string) string {
+	detected := ""
+	tag, err := locale.Detect()
+	if err == nil {
+		detected = tag.String()
+	}
+	return pickLanguage(l, detected)
+}
+
+func pickLanguage(l, detected string) string {
+	if l != "" {
+		return l
+	}
+	if detected != "" {
+		return detected
+	}
+	return "zh-TW"
 }

@@ -127,6 +127,15 @@ func TestParseSlide_NonComponentFenceUntouched(t *testing.T) {
 	require.Contains(t, string(slide.BodyHTML), "<code")
 }
 
+func TestParseSlide_CodeHighlighting(t *testing.T) {
+	raw := "# Code\n\n```go\nfunc main() { println(\"hi\") }\n```\n"
+	slide := parseSlide(1, raw, ir.Frontmatter{})
+	html := string(slide.BodyHTML)
+	require.Contains(t, html, `class="chroma"`)
+	require.Contains(t, html, `<span class="kd">func</span>`)
+	require.Contains(t, html, `<span class="s">&#34;hi&#34;</span>`)
+}
+
 func TestParseSlide_CardWithDetail(t *testing.T) {
 	raw := "<!-- layout: grid-cards -->\n\n~~~card\ntitle: Test Card\ndesc: A description\n---\n## Detail\n\nDetail content.\n~~~\n"
 	slide := parseSlide(1, raw, ir.Frontmatter{})

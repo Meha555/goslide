@@ -161,7 +161,10 @@ func (h *hostApp) rebuildIndex() {
 	})
 
 	var buf bytes.Buffer
-	tmpl.Execute(&buf, struct{ Pages []*pageEntry }{Pages: pages})
+	tmpl.Execute(&buf, struct {
+		Language string
+		Pages    []*pageEntry
+	}{Language: renderer.ResolveLanguage(""), Pages: pages})
 
 	h.mu.Lock()
 	h.indexHTML = buf.String()

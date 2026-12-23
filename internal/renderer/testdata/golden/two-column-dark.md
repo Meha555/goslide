@@ -1,5 +1,6 @@
 ---
 title: Two Column
+language: zh-TW
 theme: dark
 accent: teal
 ---

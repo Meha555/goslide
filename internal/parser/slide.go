@@ -8,9 +8,11 @@ import (
 	"strings"
 
 	"github.com/GMfatcat/goslide/internal/ir"
+	chromahtml "github.com/alecthomas/chroma/v2/formatters/html"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/renderer/html"
+	highlighting "github.com/yuin/goldmark-highlighting/v2"
 	yaml "gopkg.in/yaml.v3"
 )
 
@@ -184,7 +186,12 @@ func buildSlideMeta(metaMap map[string]string, defaults ir.Frontmatter) ir.Slide
 
 func renderMarkdown(src string) template.HTML {
 	md := goldmark.New(
-		goldmark.WithExtensions(extension.Table),
+		goldmark.WithExtensions(
+			extension.Table,
+			highlighting.NewHighlighting(
+				highlighting.WithFormatOptions(chromahtml.WithClasses(true)),
+			),
+		),
 		goldmark.WithRendererOptions(html.WithUnsafe()),
 	)
 	var buf bytes.Buffer

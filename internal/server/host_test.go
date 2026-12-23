@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/GMfatcat/goslide/internal/renderer"
 	"github.com/stretchr/testify/require"
 )
 
@@ -46,6 +47,7 @@ func TestHostApp_IndexPage(t *testing.T) {
 	require.Equal(t, http.StatusOK, rec.Code)
 	require.Contains(t, rec.Body.String(), "Demo Talk")
 	require.Contains(t, rec.Body.String(), "/talks/demo")
+	require.Contains(t, rec.Body.String(), `<html lang="`+renderer.ResolveLanguage("")+`">`)
 }
 
 func TestHostApp_ServeTalk(t *testing.T) {

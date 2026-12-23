@@ -1,5 +1,6 @@
 ---
 title: Basic Test
+language: zh-TW
 theme: default
 accent: blue
 ---

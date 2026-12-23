@@ -1,5 +1,6 @@
 ---
 title: Placeholder Demo
+language: zh-TW
 theme: dark
 ---
 

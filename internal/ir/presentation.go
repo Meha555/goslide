@@ -54,6 +54,7 @@ type Frontmatter struct {
 	FragmentStyle     string   `yaml:"fragment-style"`
 	SlideNumber       string   `yaml:"slide-number"`
 	SlideNumberFormat string   `yaml:"slide-number-format"`
+	Language          string   `yaml:"language"`
 }
 
 type Error struct {

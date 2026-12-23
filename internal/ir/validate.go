@@ -32,7 +32,7 @@ var (
 		"top-bottom":    {"top", "bottom"},
 	}
 
-	futureComponentRe = regexp.MustCompile(`(?m)^~~~(chart(?::\w+)?|mermaid|table|tabs|panel(?::\S+)?|slider|toggle|api|embed(?::\w+)?|card)\s*$`)
+	futureComponentRe = regexp.MustCompile(`(?m)^(?:\x60{3}|~{3})(chart(?::\w+)?|mermaid|table|tabs|panel(?::\S+)?|slider|toggle|api|embed(?::\w+)?|card)\s*$`)
 	listLineRe        = regexp.MustCompile(`(?m)^[ \t]*[-*+][ \t]|^[ \t]*\d+\.[ \t]`)
 )
 
@@ -136,7 +136,7 @@ func validateSlide(s Slide) []Error {
 	if len(s.Components) == 0 {
 		if matches := futureComponentRe.FindAllString(s.RawBody, -1); len(matches) > 0 {
 			for _, m := range matches {
-				comp := strings.TrimPrefix(m, "~~~")
+				comp := strings.TrimPrefix(strings.TrimPrefix(m, "~~~"), "```")
 				errs = append(errs, Error{
 					Slide: s.Index, Severity: "warning", Code: "future-component",
 					Message: fmt.Sprintf("slide %d: component %q not implemented in Phase 1 (rendered as code block)", s.Index, comp),
